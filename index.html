@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SOC::LAB — Kristoferson Navarro</title>
+<style>
+  :root {
+    --bg: #04080f;
+    --card: #0b1220;
+    --card2: #0f1a2e;
+    --border: #1a2d4a;
+    --blue: #1e90ff;
+    --blue2: #3aa0ff;
+    --blue3: #0a4a8a;
+    --cyan: #00d4ff;
+    --text: #c8d8f0;
+    --text2: #7a96b8;
+    --text3: #4a6680;
+    --white: #e8f0ff;
+    --green: #00c896;
+    --orange: #ff8c00;
+    --red: #ff3a3a;
+    --yellow: #f5c400;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.6;}
+
+  /* WRAPPER — centers everything */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 40px;}
+
+  /* TOPBAR */
+  .topbar{background:#020609;border-bottom:1px solid var(--blue3);padding:6px 0;font-size:11px;letter-spacing:.08em;color:var(--text3);font-family:monospace;}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(4,8,15,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+  .logo{font-family:monospace;font-size:18px;font-weight:700;color:var(--white);letter-spacing:.05em;}
+  .logo span{color:var(--blue);}
+  nav ul{list-style:none;display:flex;gap:32px;}
+  nav ul a{color:var(--text2);text-decoration:none;font-size:13px;letter-spacing:.06em;transition:color .2s;}
+  nav ul a:hover{color:var(--blue2);}
+
+  /* HERO */
+  .hero{padding:90px 0 80px;border-bottom:1px solid var(--border);
+    background:radial-gradient(ellipse at 30% 50%,rgba(0,80,200,.13) 0%,transparent 55%),
+               radial-gradient(ellipse at 80% 10%,rgba(0,180,255,.07) 0%,transparent 45%);}
+  .hero-label{font-size:11px;letter-spacing:.2em;color:var(--blue);font-family:monospace;margin-bottom:20px;text-transform:uppercase;}
+  .hero h1{font-size:clamp(38px,5vw,68px);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:22px;}
+  .hero p{max-width:560px;color:var(--text2);font-size:16px;line-height:1.75;margin-bottom:50px;}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;}
+  .case-mini{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;transition:border-color .2s,transform .2s;cursor:pointer;}
+  .case-mini:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .case-mini-left small{font-size:10px;letter-spacing:.15em;color:var(--text3);font-family:monospace;display:block;margin-bottom:4px;}
+  .case-mini-left strong{font-size:14px;color:var(--white);}
+  .badge-doc{background:rgba(0,200,150,.1);border:1px solid var(--green);color:var(--green);font-size:9px;letter-spacing:.15em;padding:3px 8px;border-radius:3px;font-family:monospace;white-space:nowrap;}
+
+  /* SECTIONS */
+  section{padding:80px 0;border-bottom:1px solid var(--border);}
+  .section-label{font-size:10px;letter-spacing:.2em;color:var(--blue);font-family:monospace;text-transform:uppercase;margin-bottom:14px;}
+  .section-title{font-size:clamp(28px,4vw,46px);font-weight:700;color:var(--white);margin-bottom:44px;}
+
+  /* PROFILE */
+  .profile-grid{display:grid;grid-template-columns:1fr 320px;gap:64px;align-items:start;}
+  .profile-text p{color:var(--text2);margin-bottom:16px;line-height:1.85;font-size:15px;}
+  .profile-text strong{color:var(--white);}
+  .lab-stack h4{font-size:10px;letter-spacing:.2em;color:var(--text3);font-family:monospace;margin-bottom:14px;text-transform:uppercase;}
+  .tag-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:12px;font-family:monospace;padding:5px 12px;border-radius:4px;}
+
+  /* CASE CARDS */
+  .cases-label{font-size:10px;letter-spacing:.2em;color:var(--blue);font-family:monospace;text-transform:uppercase;margin-bottom:12px;}
+  .cases-title{font-size:clamp(28px,4vw,46px);font-weight:700;color:var(--white);margin-bottom:36px;}
+  .case-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:36px 40px;margin-bottom:20px;transition:border-color .2s;}
+  .case-card:hover{border-color:var(--blue3);}
+  .case-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .case-num{font-size:11px;letter-spacing:.15em;color:var(--text3);font-family:monospace;}
+  .badge-doc2{background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.4);color:var(--green);font-size:10px;letter-spacing:.2em;padding:4px 12px;border-radius:3px;font-family:monospace;}
+  .case-card h3{font-size:22px;color:var(--white);margin-bottom:16px;font-weight:700;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+  .tag-cat{background:transparent;border:1px solid var(--blue);color:var(--blue2);font-size:10px;letter-spacing:.15em;padding:4px 10px;border-radius:3px;font-family:monospace;text-transform:uppercase;}
+  .tag-tool{background:var(--card2);border:1px solid var(--border);color:var(--text2);font-size:11px;font-family:monospace;padding:4px 10px;border-radius:3px;}
+  .clabel{font-size:10px;letter-spacing:.15em;color:var(--text3);font-family:monospace;text-transform:uppercase;margin-bottom:8px;}
+  .case-card p{color:var(--text2);line-height:1.75;margin-bottom:20px;font-size:14px;}
+  .case-card ul{list-style:none;margin-bottom:20px;}
+  .case-card ul li{color:var(--text2);font-size:14px;line-height:1.75;padding-left:18px;position:relative;margin-bottom:7px;}
+  .case-card ul li::before{content:'•';position:absolute;left:0;color:var(--blue);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+  .skill-tag{background:rgba(30,144,255,.08);border:1px solid rgba(30,144,255,.25);color:var(--blue2);font-size:11px;padding:4px 12px;border-radius:14px;font-family:monospace;}
+  .folder-link{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-family:monospace;font-size:12px;cursor:pointer;transition:color .2s;border:none;background:none;padding:0;}
+  .folder-link:hover{color:var(--blue2);}
+  .fi{font-size:16px;color:var(--orange);}
+  .fd{color:var(--text3);margin-left:4px;}
+
+  /* TIMELINE */
+  .timeline{max-width:680px;}
+  .tl-item{display:flex;gap:24px;margin-bottom:36px;}
+  .tl-left{display:flex;flex-direction:column;align-items:center;width:20px;flex-shrink:0;}
+  .tl-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue);background:var(--bg);flex-shrink:0;margin-top:3px;}
+  .tl-line{width:2px;background:var(--border);flex:1;margin-top:6px;}
+  .tl-day{font-size:10px;letter-spacing:.2em;color:var(--blue);font-family:monospace;text-transform:uppercase;margin-bottom:4px;}
+  .tl-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:6px;}
+  .tl-desc{color:var(--text2);font-size:13px;line-height:1.7;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 30px;}
+  .skill-card h4{font-size:15px;color:var(--white);margin-bottom:14px;font-weight:600;}
+
+  /* CONTACT */
+  .contact-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:40px;max-width:620px;position:relative;}
+  .new-ticket{position:absolute;top:24px;right:32px;background:rgba(245,196,0,.12);border:1px solid var(--yellow);color:var(--yellow);font-size:10px;letter-spacing:.15em;padding:5px 12px;border-radius:3px;font-family:monospace;transform:rotate(-2deg);}
+  .contact-row{display:flex;align-items:flex-start;border-bottom:1px solid var(--border);padding:14px 0;gap:24px;}
+  .contact-row:last-of-type{border-bottom:none;}
+  .cf{font-size:10px;letter-spacing:.15em;color:var(--text3);font-family:monospace;text-transform:uppercase;width:100px;flex-shrink:0;padding-top:2px;}
+  .cv{color:var(--text2);font-size:14px;}
+  .cv a{color:var(--blue2);text-decoration:none;}
+  .cv a:hover{color:var(--cyan);}
+  .status-open{background:rgba(245,196,0,.1);border:1px solid var(--yellow);color:var(--yellow);font-size:10px;letter-spacing:.12em;padding:3px 10px;border-radius:3px;font-family:monospace;}
+
+  /* FOOTER */
+  footer{text-align:center;padding:28px;font-size:12px;color:var(--text3);font-family:monospace;border-top:1px solid var(--border);}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:30px;right:30px;background:var(--card2);border:1px solid var(--blue);color:var(--blue2);font-family:monospace;font-size:12px;padding:12px 20px;border-radius:6px;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;z-index:999;}
+  #toast.show{opacity:1;transform:translateY(0);}
+
+  @media(max-width:800px){
+    .wrap{padding:0 20px;}
+    .case-grid{grid-template-columns:1fr;}
+    .profile-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .case-card{padding:24px 20px;}
+    nav ul{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="status-dot"></span>TRAINING LOG // ACTIVE</span>
+    <span>SOC-TRAINING-LAB // ACTIVITY PORTFOLIO // KRISTOFERSON NAVARRO</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="logo">SOC<span>::</span>LAB</div>
+      <ul>
+        <li><a href="#cases">Cases</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://github.com/Kris-nav" target="_blank">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-label">SOC Analyst Portfolio / Training Lab</div>
+    <h1>Six activities.<br/>One deep dive into<br/>threat monitoring.</h1>
+    <p>A structured training lab covering SIEM detection, log analysis, network forensics, ATT&CK mapping, and incident response — built to develop real SOC analyst habits.</p>
+    <div class="case-grid">
+      <div class="case-mini" onclick="goToCase('case1')">
+        <div class="case-mini-left"><small>CASE-001 · SPLUNK SIEM</small><strong>Getting Started with Splunk</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+      <div class="case-mini" onclick="goToCase('case2')">
+        <div class="case-mini-left"><small>CASE-002 · INCIDENT RESPONSE</small><strong>First Incident Ticket</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+      <div class="case-mini" onclick="goToCase('case3')">
+        <div class="case-mini-left"><small>CASE-003 · ATT&amp;CK MAPPING</small><strong>ATT&amp;CK Mapping Exercise</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+      <div class="case-mini" onclick="goToCase('case4')">
+        <div class="case-mini-left"><small>CASE-004 · ESCALATION</small><strong>Full Escalation Simulation</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+      <div class="case-mini" onclick="goToCase('case5')">
+        <div class="case-mini-left"><small>CASE-005 · SOC TRIAGE</small><strong>BOTSv2 SOC Triage</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+      <div class="case-mini" onclick="goToCase('case6')">
+        <div class="case-mini-left"><small>CASE-006 · WIRESHARK</small><strong>Operation Midnight Crawl</strong></div>
+        <span class="badge-doc">DOCUMENTED</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">Analyst Profile</div>
+    <div class="profile-grid">
+      <div class="profile-text">
+        <div class="section-title">Why this lab exists</div>
+        <p>I'm <strong>Kristoferson S. Navarro</strong>, an aspiring SOC Analyst building hands-on detection and response skills through structured training activities. These exercises cover the full lifecycle of a security incident — from raw log analysis and threat detection to structured incident reporting and escalation.</p>
+        <p>Each activity was completed using industry-standard tools and real-world datasets, applying frameworks like MITRE ATT&CK and the Cyber Kill Chain to develop analyst habits that translate directly to the job.</p>
+      </div>
+      <div class="lab-stack">
+        <h4>Lab Stack</h4>
+        <div class="tag-wrap">
+          <span class="tag">Splunk Enterprise</span>
+          <span class="tag">BOTSv2 Dataset</span>
+          <span class="tag">Wireshark</span>
+          <span class="tag">MITRE ATT&amp;CK</span>
+          <span class="tag">Cyber Kill Chain</span>
+          <span class="tag">AbuseIPDB</span>
+          <span class="tag">VirusTotal</span>
+          <span class="tag">Shodan</span>
+          <span class="tag">SPL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE FILES -->
+<section id="cases">
+  <div class="wrap">
+    <div class="cases-label">06 Activities Logged</div>
+    <div class="cases-title">Case Files</div>
+
+    <!-- CASE 001 -->
+    <div class="case-card" id="case1">
+      <div class="case-header"><span class="case-num">CASE-001</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>Getting Started with Splunk Search (BOTSv2)</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Detection &amp; Monitoring</span>
+        <span class="tag-tool">Splunk Enterprise</span>
+        <span class="tag-tool">BOTSv2 Dataset</span>
+        <span class="tag-tool">SPL</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Learn the Splunk Search interface and write basic SPL queries against the BOTSv2 dataset — a realistic simulation of a cyberattack scenario covering cloud, email, and endpoint data from August–October 2017.</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li>Navigated the Splunk UI and identified key components: Search Bar, Time Picker, Search Button, Fields Sidebar, and Events/Results Panel.</li>
+        <li>Configured the time picker to cover the BOTSv2 dataset period (All Time / Aug–Oct 2017) and ran sanity-check queries to confirm data loaded correctly.</li>
+        <li>Wrote SPL queries using <code style="color:var(--cyan);font-family:monospace;">index=botsv2</code> with sourcetype filters, stats commands, and sort operators to surface top source IPs and event counts.</li>
+        <li>Applied the SPL pipeline concept — data source → filter → transform → output — to build increasingly targeted searches.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SPL Query Writing</span>
+        <span class="skill-tag">Splunk UI Navigation</span>
+        <span class="skill-tag">Log Exploration</span>
+        <span class="skill-tag">Dataset Orientation</span>
+      </div>
+      <button class="folder-link" onclick="dl('Splunk_Activity_Sheet_Getting_Started_w.docx')">
+        <span class="fi">📁</span><span>/01-splunk-getting-started</span><span class="fd">— SPL activity worksheet</span>
+      </button>
+    </div>
+
+    <!-- CASE 002 -->
+    <div class="case-card" id="case2">
+      <div class="case-header"><span class="case-num">CASE-002</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>Create Your First Incident Ticket (Exercise 2)</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Incident Response</span>
+        <span class="tag-tool">Splunk SIEM</span>
+        <span class="tag-tool">Office365 Logs</span>
+        <span class="tag-tool">Incident Ticketing</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Practice the SOC workflow for alert-to-ticket creation — receiving a SIEM alert, investigating the event, assigning priority, and documenting a structured incident ticket the way a real Tier 1 analyst would.</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li>Received a simulated Splunk SIEM alert for a suspicious Office365 login on employee Juan de la Cruz (EMP-1042) and created Ticket <strong style="color:var(--white);">INC-2024-1118-001</strong>.</li>
+        <li>Identified the attack vector: user entered credentials on a phishing page, leading to one successful unauthorized login at 08:49 AM from a flagged IP (34/90 vendors on VirusTotal).</li>
+        <li>Determined priority as HIGH based on confirmed account compromise, malicious IP, and sensitive data exposure risk at a 500-employee BPO company.</li>
+        <li>Documented immediate actions: lock account, block IP, investigate the 08:49 login session, warn the user, and escalate to Tier 2.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Alert Triage</span>
+        <span class="skill-tag">Incident Ticketing</span>
+        <span class="skill-tag">Priority Classification</span>
+        <span class="skill-tag">Incident Reporting</span>
+      </div>
+      <button class="folder-link" onclick="dl('Exercise 2_Navarro.docx')">
+        <span class="fi">📁</span><span>/02-incident-ticket</span><span class="fd">— completed ticket worksheet</span>
+      </button>
+    </div>
+
+    <!-- CASE 003 -->
+    <div class="case-card" id="case3">
+      <div class="case-header"><span class="case-num">CASE-003</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>ATT&amp;CK Mapping Exercise</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Threat Intelligence</span>
+        <span class="tag-tool">MITRE ATT&amp;CK</span>
+        <span class="tag-tool">EDR</span>
+        <span class="tag-tool">SIEM</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Map a four-event attack chain to MITRE ATT&CK tactics and technique IDs, assess severity at each stage, and write analyst notes — practicing the structured thinking required to classify and communicate attacker behavior.</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li><strong style="color:var(--white);">Event 1 (08:14):</strong> Identified spearphishing attachment (T1566.001 — Initial Access / HIGH) when user rpadilla opened a fake BIR tax document.</li>
+        <li><strong style="color:var(--white);">Event 2 (08:16):</strong> Flagged WINWORD.EXE spawning base64-encoded PowerShell (T1059.001 — Execution / CRITICAL) — AV missed it, only EDR detected it.</li>
+        <li><strong style="color:var(--white);">Event 3 (08:18):</strong> Identified dual persistence via scheduled task + registry run key (T1053.005 + T1547.001 — Persistence / CRITICAL) — malware survives reboots.</li>
+        <li><strong style="color:var(--white);">Event 4 (08:21):</strong> Detected C2 beaconing over port 443 HTTPS to 45.142.212.100 with 2.3 MB transferred (T1071.001 — C2 / CRITICAL) — active data exfiltration in progress.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ATT&amp;CK Mapping</span>
+        <span class="skill-tag">Severity Assessment</span>
+        <span class="skill-tag">Kill Chain Analysis</span>
+        <span class="skill-tag">Analyst Note Writing</span>
+      </div>
+      <button class="folder-link" onclick="dl('ATT&CK Mapping Exercise_Navarro.docx')">
+        <span class="fi">📁</span><span>/03-attck-mapping</span><span class="fd">— technique mapping worksheet</span>
+      </button>
+    </div>
+
+    <!-- CASE 004 -->
+    <div class="case-card" id="case4">
+      <div class="case-header"><span class="case-num">CASE-004</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>Full Escalation Simulation — Operation Manila Fog</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Escalation &amp; IR</span>
+        <span class="tag-tool">SIEM</span>
+        <span class="tag-tool">EDR</span>
+        <span class="tag-tool">AbuseIPDB</span>
+        <span class="tag-tool">VirusTotal</span>
+        <span class="tag-tool">Shodan</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Simulate a complete Tier 1 analyst response to a live CRITICAL incident — from initial alert classification, OSINT investigation of a suspicious IP, to writing a full escalation-ready incident ticket for Tier 2/IR team handoff.</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li>Classified three correlated alerts as a CRITICAL P1 incident: after-hours privileged login (T1078), domain account creation with DA privileges (T1136.002), and 2.1 GB HTTPS exfiltration (T1048.002).</li>
+        <li>Investigated IP 103.75.190.44 across Shodan, AbuseIPDB, and VirusTotal — assessed as attacker-controlled VPS despite low automated scores, based on freshly provisioned Malaysian hosting and recent abuse report (June 4, 2026).</li>
+        <li>Created full incident ticket INC-2026-0001 with IOCs, ATT&CK mappings, affected assets, and analyst assessment confirming TRUE POSITIVE active intrusion.</li>
+        <li>Documented containment actions: block IP, disable compromised accounts (admin_backup, svc_update01), isolate CORP-DC-01, preserve logs, report to AbuseIPDB, and escalate to CISO.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">OSINT Investigation</span>
+        <span class="skill-tag">IP Threat Assessment</span>
+        <span class="skill-tag">Escalation Procedures</span>
+        <span class="skill-tag">Incident Report Writing</span>
+        <span class="skill-tag">ATT&amp;CK Mapping</span>
+      </div>
+      <button class="folder-link" onclick="dl('Full Escalation Simulation_Navarro.docx')">
+        <span class="fi">📁</span><span>/04-full-escalation</span><span class="fd">— escalation simulation &amp; ticket</span>
+      </button>
+    </div>
+
+    <!-- CASE 005 -->
+    <div class="case-card" id="case5">
+      <div class="case-header"><span class="case-num">CASE-005</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>BOTSv2 SOC Triage Activity</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Log Analysis</span>
+        <span class="tag-tool">Splunk</span>
+        <span class="tag-tool">BOTSv2 Dataset</span>
+        <span class="tag-tool">Cyber Kill Chain</span>
+        <span class="tag-tool">MITRE ATT&amp;CK</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Perform semi-advanced log analysis and incident triage against the BOTSv2 dataset using Splunk SPL — identifying attacker activity, mapping it to the Cyber Kill Chain, and writing structured triage reports across 10 incident tickets.</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li>Configured Splunk with the BOTSv2 dataset (August 2017) and validated data availability across sourcetypes: xmlwineventlog, stream:http, stream:dns, suricata, stream:smtp.</li>
+        <li>Ran targeted SPL queries per ticket to isolate attacker activity across web traffic, DNS, Windows events, and network streams.</li>
+        <li>Mapped discovered behaviors to the 7 phases of the Cyber Kill Chain (Reconnaissance through Actions on Objectives) and to MITRE ATT&CK technique IDs.</li>
+        <li>Identified IOCs (malicious IPs, domains, filenames, event IDs) and wrote structured triage reports with findings, severity ratings, and recommended actions.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SPL Query Writing</span>
+        <span class="skill-tag">Kill Chain Mapping</span>
+        <span class="skill-tag">IOC Identification</span>
+        <span class="skill-tag">Triage Reporting</span>
+        <span class="skill-tag">Log Correlation</span>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+        <button class="folder-link" onclick="dl('BOTSv2_SOC_Triage_Activity_Navarro.docx')">
+          <span class="fi">📁</span><span>/05-botsv2-triage</span><span class="fd">— triage activity sheet</span>
+        </button>
+        <button class="folder-link" onclick="dl('Navarro_Botsv2_Security_Overview_Dash.pdf')">
+          <span class="fi">📊</span><span>/05-dashboard</span><span class="fd">— Splunk dashboard (PDF)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CASE 006 -->
+    <div class="case-card" id="case6">
+      <div class="case-header"><span class="case-num">CASE-006</span><span class="badge-doc2">DOCUMENTED</span></div>
+      <h3>Operation Midnight Crawl — Wireshark Network Forensics</h3>
+      <div class="tag-row">
+        <span class="tag-cat">Network Forensics</span>
+        <span class="tag-tool">Wireshark</span>
+        <span class="tag-tool">PCAP Analysis</span>
+        <span class="tag-tool">C2 Detection</span>
+      </div>
+      <div class="clabel">Objective</div>
+      <p>Investigate a suspicious outbound connection alert (SOC-2024-0089) by analyzing a PCAP file in Wireshark — identifying C2 beaconing, suspicious DNS activity, and attack behaviors on victim host DESKTOP-HR01 (192.168.10.45).</p>
+      <div class="clabel">What I Did</div>
+      <ul>
+        <li>Opened the PCAP (175 packets) and oriented using Statistics → Protocol Hierarchy and Conversations. Identified TCP as 84.6% of traffic with TLS appearing anomalously on <strong style="color:var(--red);">port 4444</strong> — a classic C2 red flag.</li>
+        <li>Isolated victim host 192.168.10.45 and identified two suspicious external IPs: <strong style="color:var(--red);">185.220.101.47</strong> (top conversation, ports 443 and 4444) and 45.77.103.22.</li>
+        <li>Confirmed C2 beaconing: victim contacted 185.220.101.47 at regular ~60-second intervals, 5 times — the #1 indicator of active malware infection.</li>
+        <li>Investigated DNS activity and found suspicious domains: <strong style="color:var(--red);">a7x2kfqp.xyz</strong> and update-svc32.tk (NXDOMAIN), among 8 unique domains queried.</li>
+      </ul>
+      <div class="clabel">Skills Demonstrated</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Packet Analysis</span>
+        <span class="skill-tag">Wireshark Filters</span>
+        <span class="skill-tag">C2 Beaconing Detection</span>
+        <span class="skill-tag">DNS Investigation</span>
+        <span class="skill-tag">Traffic Baselining</span>
+      </div>
+      <button class="folder-link" onclick="dl('operation_midnight_crawl_worksheet_Na.docx')">
+        <span class="fi">📁</span><span>/06-wireshark-forensics</span><span class="fd">— PCAP analysis worksheet</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="section-label">Program Structure</div>
+    <div class="section-title">Activity Timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div><div class="tl-day">Activity 1</div><div class="tl-title">Splunk SIEM — Getting Started</div><div class="tl-desc">Splunk UI navigation, SPL query writing, BOTSv2 dataset orientation, sourcetype discovery, and stats commands.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div><div class="tl-day">Activity 2</div><div class="tl-title">Incident Ticketing — First Ticket</div><div class="tl-desc">Simulated Tier 1 alert triage: classify, prioritize, document, and assign immediate actions for a live phishing-to-account-compromise scenario.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div><div class="tl-day">Activity 3</div><div class="tl-title">MITRE ATT&CK Mapping</div><div class="tl-desc">Mapped a 4-event attack chain (phishing → execution → persistence → C2) to ATT&CK technique IDs and rated severity at each stage.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div><div class="tl-day">Activity 4</div><div class="tl-title">Full Escalation Simulation</div><div class="tl-desc">End-to-end Tier 1 response: alert classification, OSINT IP investigation (Shodan, AbuseIPDB, VirusTotal), full ticket creation, and Tier 2 escalation.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div><div class="tl-day">Activity 5</div><div class="tl-title">BOTSv2 SOC Triage</div><div class="tl-desc">Semi-advanced log analysis across 10 triage tickets using the BOTSv2 dataset. Kill Chain mapping, IOC extraction, and structured triage reports.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div></div>
+        <div><div class="tl-day">Activity 6</div><div class="tl-title">Operation Midnight Crawl — Wireshark</div><div class="tl-desc">PCAP-based network forensics: identify victim host, detect C2 beaconing on non-standard ports, investigate DNS anomalies, and reconstruct attack behaviors.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">By Category</div>
+    <div class="section-title">Skill Set</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Detection &amp; Monitoring</h4>
+        <div class="tag-wrap">
+          <span class="tag">Splunk</span><span class="tag">SPL</span>
+          <span class="tag">Dashboard Design</span><span class="tag">Log Correlation</span>
+          <span class="tag">BOTSv2 Dataset</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Network Forensics</h4>
+        <div class="tag-wrap">
+          <span class="tag">Wireshark</span><span class="tag">Protocol Analysis</span>
+          <span class="tag">PCAP Review</span><span class="tag">C2 Detection</span>
+          <span class="tag">DNS Investigation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Threat Intelligence</h4>
+        <div class="tag-wrap">
+          <span class="tag">MITRE ATT&amp;CK</span><span class="tag">Cyber Kill Chain</span>
+          <span class="tag">OSINT</span><span class="tag">AbuseIPDB</span>
+          <span class="tag">VirusTotal</span><span class="tag">Shodan</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>IR &amp; Communication</h4>
+        <div class="tag-wrap">
+          <span class="tag">Alert Triage</span><span class="tag">Ticketing</span>
+          <span class="tag">Incident Reports</span><span class="tag">Escalation Procedures</span>
+          <span class="tag">IOC Documentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-label">Status: Open</div>
+    <div class="section-title">Open a Line</div>
+    <div class="contact-card">
+      <div class="new-ticket">NEW TICKET</div>
+      <div class="contact-row"><span class="cf">Reporter</span><span class="cv">Kristoferson S. Navarro</span></div>
+      <div class="contact-row"><span class="cf">Priority</span><span class="cv">Entry-Level SOC Analyst / Security Operations roles</span></div>
+      <div class="contact-row"><span class="cf">Email</span><span class="cv"><a href="mailto:susonkristoferson@gmail.com">susonkristoferson@gmail.com</a></span></div>
+      <div class="contact-row"><span class="cf">Facebook</span><span class="cv"><a href="https://www.facebook.com/Mystogan2026" target="_blank">facebook.com/Mystogan2026</a></span></div>
+      <div class="contact-row"><span class="cf">GitHub</span><span class="cv"><a href="https://github.com/Kris-nav" target="_blank">github.com/Kris-nav</a></span></div>
+      <div class="contact-row"><span class="cf">Status</span><span class="cv"><span class="status-open">OPEN</span></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Built as part of a structured SOC analyst training program. &copy; 2026 Kristoferson S. Navarro.</footer>
+
+<div id="toast">⬇ Downloading file...</div>
+
+<script>
+function goToCase(id){var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth'});}}
+
+function dl(filename){
+  const toast=document.getElementById('toast');
+  toast.textContent='⬇ Downloading: '+filename;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),3000);
+  const a=document.createElement('a');
+  a.href=filename;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const el=document.getElementById(a.getAttribute('href').slice(1));
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
